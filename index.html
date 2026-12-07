@@ -1,601 +1,597 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<title>Was macht dich neugierig? · IT-Entdeckungsquiz</title>
-<style>
-:root{
- --ink:#25223b;--muted:#625d76;--purple:#6542d6;
- --pale:#eee8ff;--lime:#d7f36c;--paper:#fffdf8;
- --line:#ded8ea;--pink:#ffe3ec
-}
-*{box-sizing:border-box}
-body{
- margin:0;color:var(--ink);background-color:var(--paper);
- font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;
- background-image:radial-gradient(#ded8ea 1px,transparent 1px);
- background-size:22px 22px
-}
-button,input{font:inherit}
-button{cursor:pointer}
-.wrap{max-width:880px;margin:auto;padding:24px 20px 60px}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:26px}
-.brand{font-size:.8rem;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
-.tag{background:var(--lime);border:1px solid var(--ink);border-radius:8px;padding:5px 12px;font-size:.8rem;font-weight:750;transform:rotate(2deg)}
-.hero{padding:30px;border:2px solid var(--ink);border-radius:24px;background:white;box-shadow:7px 7px 0 var(--pale)}
-.kicker{color:var(--purple);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;margin:0 0 10px}
-h1{font-size:clamp(2.3rem,7vw,4rem);line-height:1.08;letter-spacing:-.045em;margin:0 0 20px;max-width:700px}
-h1 span{background:linear-gradient(transparent 62%,var(--lime) 62%)}
-h2{font-size:1.8rem;line-height:1.2;letter-spacing:-.025em;margin:0 0 14px}
-h3{font-size:1.2rem;line-height:1.3;margin:0 0 8px}
-.lead{font-size:1.1rem;max-width:650px}
-.instructions{border-left:4px solid var(--purple);padding-left:17px;margin-top:24px}
-.instructions h2{font-size:1.1rem;margin-bottom:8px}
-.instructions p{margin:7px 0}
-.instructions .emphasis{font-size:1.05rem}
-.privacy{font-size:.85rem;color:var(--muted);margin:22px 0 0}
-.save-line{font-size:.82rem;color:var(--muted);margin:20px 2px 10px;min-height:1.4em}
-.sticky{position:sticky;top:10px;z-index:5;background:var(--ink);color:white;border-radius:14px;padding:12px 18px;box-shadow:0 4px 14px #25223b22;margin-bottom:24px}
-.progress-row{display:flex;justify-content:space-between;gap:12px;font-size:.85rem;margin-bottom:7px}
-progress{display:block;width:100%;height:7px;border:0;border-radius:10px;overflow:hidden;background:#ffffff35}
-progress::-webkit-progress-bar{background:#ffffff35}
-progress::-webkit-progress-value{background:var(--lime)}
-progress::-moz-progress-bar{background:var(--lime)}
-fieldset{min-width:0;margin:0 0 22px;padding:22px;border:1.5px solid var(--line);border-radius:20px;background:white}
-legend{float:left;width:100%;font-size:1.18rem;font-weight:800;line-height:1.4;padding:0;margin-bottom:12px}
-.options{clear:both;display:grid;gap:9px}
-.num{display:inline-flex;align-items:center;justify-content:center;background:var(--purple);color:white;width:30px;height:30px;border-radius:9px;margin-right:7px;font-size:.9rem;vertical-align:middle}
-.note{clear:both;margin:0 0 12px;font-size:.88rem;color:var(--muted)}
-.option{display:flex;align-items:flex-start;gap:12px;border:1.5px solid var(--line);padding:13px 15px;border-radius:12px;cursor:pointer;transition:background .12s,border-color .12s}
-.option:hover{background:#f8f5ff;border-color:var(--purple)}
-.option.selected{background:var(--pale);border-color:var(--purple)}
-.option.unavailable{opacity:.55;cursor:default}
-.option input{margin:5px 0 0;width:19px;height:19px;flex-shrink:0;accent-color:var(--purple)}
-.letter{font-weight:850;color:var(--purple);margin-right:5px}
-.hint{margin:10px 0 0;color:var(--muted);font-size:.82rem}
-button{border-radius:12px;padding:12px 20px;font-weight:750;border:2px solid var(--ink)}
-.primary{background:var(--purple);color:white;border-color:var(--purple)}
-.secondary{background:white;color:var(--ink)}
-button:hover{filter:brightness(.96)}
-button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--purple);outline-offset:4px}
-.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.error{color:#9e2444;background:var(--pink);padding:12px 15px;border-radius:10px;margin-bottom:14px}
-[hidden]{display:none!important}
-#tie-step,#results{margin-top:38px;scroll-margin-top:95px}
-#tie-step:focus,#results:focus{outline:none}
-.result-header{background:var(--lime);border:2px solid var(--ink);border-radius:20px;padding:25px}
-.result-header p:last-child{margin-bottom:0}
-.tie-box{background:white;border:2px solid var(--purple);border-radius:20px;padding:25px;box-shadow:5px 5px 0 var(--pale)}
-.tie-options{display:grid;gap:10px}
-.tie-name{display:block;font-weight:800;color:var(--purple);font-size:.85rem;letter-spacing:.03em}
-.tie-description{display:block;font-size:.95rem}
-.fixed-result{background:var(--pale);padding:12px 15px;border-radius:10px}
-.result-grid{display:grid;gap:18px;margin-top:20px}
-.result-card{background:white;border:1.5px solid var(--line);border-radius:18px;padding:22px}
-.result-card.featured{border:2px solid var(--purple);box-shadow:4px 4px 0 var(--pale)}
-.card-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}
-.area{font-size:.75rem;font-weight:850;letter-spacing:.1em;color:var(--purple)}
-.badge{font-size:.75rem;background:var(--pale);padding:3px 9px;border-radius:20px;font-weight:700}
-.result-card p{margin:10px 0}
-.discuss{background:#f6f3ff;border-radius:10px;padding:12px;font-size:.9rem}
-details{margin-top:24px}
-summary{cursor:pointer;font-weight:750;padding:13px 0}
-.score-list{list-style:none;padding:0;display:grid;gap:8px}
-.score-list li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:7px 0}
-.reflection{margin-top:25px;background:white;border:1.5px solid var(--line);border-radius:18px;padding:22px}
-footer{font-size:.82rem;color:var(--muted);margin-top:32px;border-top:1px solid var(--line);padding-top:18px}
-@media(max-width:580px){
- .wrap{padding:18px 14px 40px}.hero,.tie-box{padding:23px}
- fieldset{padding:17px}.topline{align-items:flex-start}
- .tag{max-width:150px;text-align:center}.option{padding:12px}.sticky{top:5px}
-}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Was macht dich neugierig? · IT-Entdeckungsquiz</title>
+  <style>
+      :root{
+          --ink:#25223b;--muted:#625d76;--purple:#6542d6;
+          --pale:#eee8ff;--lime:#d7f36c;--paper:#fffdf8;
+          --line:#ded8ea;--pink:#ffe3ec
+      }
+      *{box-sizing:border-box}
+      body{
+          margin:0;color:var(--ink);background-color:var(--paper);
+          font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;
+          background-image:radial-gradient(#ded8ea 1px,transparent 1px);
+          background-size:22px 22px
+      }
+      button,input{font:inherit}
+      button{cursor:pointer}
+      .wrap{max-width:880px;margin:auto;padding:24px 20px 60px}
+      .topline{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:26px}
+      .brand{font-size:.8rem;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
+      .tag{background:var(--lime);border:1px solid var(--ink);border-radius:8px;padding:5px 12px;font-size:.8rem;font-weight:750;transform:rotate(2deg)}
+      .hero{padding:30px;border:2px solid var(--ink);border-radius:24px;background:white;box-shadow:7px 7px 0 var(--pale)}
+      .kicker{color:var(--purple);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;margin:0 0 10px}
+      h1{font-size:clamp(2.3rem,7vw,4rem);line-height:1.08;letter-spacing:-.045em;margin:0 0 20px;max-width:700px}
+      h1 span{background:linear-gradient(transparent 62%,var(--lime) 62%)}
+      h2{font-size:1.8rem;line-height:1.2;letter-spacing:-.025em;margin:0 0 14px}
+      h3{font-size:1.2rem;line-height:1.3;margin:0 0 8px}
+      .lead{font-size:1.1rem;max-width:650px}
+      .instructions{border-left:4px solid var(--purple);padding-left:17px;margin-top:24px}
+      .instructions h2{font-size:1.1rem;margin-bottom:8px}
+      .instructions p{margin:7px 0}
+      .instructions .emphasis{font-size:1.05rem}
+      .privacy{font-size:.85rem;color:var(--muted);margin:22px 0 0}
+      .save-line{font-size:.82rem;color:var(--muted);margin:20px 2px 10px;min-height:1.4em}
+      .sticky{position:sticky;top:10px;z-index:5;background:var(--ink);color:white;border-radius:14px;padding:12px 18px;box-shadow:0 4px 14px #25223b22;margin-bottom:24px}
+      .progress-row{font-size:.85rem;margin-bottom:7px}
+      progress{display:block;width:100%;height:7px;border:0;border-radius:10px;overflow:hidden;background:#ffffff35}
+      progress::-webkit-progress-bar{background:#ffffff35}
+      progress::-webkit-progress-value{background:var(--lime)}
+      progress::-moz-progress-bar{background:var(--lime)}
+      fieldset{min-width:0;margin:0 0 22px;padding:22px;border:1.5px solid var(--line);border-radius:20px;background:white}
+      legend{float:left;width:100%;font-size:1.18rem;font-weight:800;line-height:1.4;padding:0;margin-bottom:12px}
+      .options{clear:both;display:grid;gap:9px}
+      .num{display:inline-flex;align-items:center;justify-content:center;background:var(--purple);color:white;width:30px;height:30px;border-radius:9px;margin-right:7px;font-size:.9rem;vertical-align:middle}
+      .note{clear:both;margin:0 0 12px;font-size:.88rem;color:var(--muted)}
+      .option{display:flex;align-items:flex-start;gap:12px;border:1.5px solid var(--line);padding:13px 15px;border-radius:12px;cursor:pointer;transition:background .12s,border-color .12s}
+      .option:hover{background:#f8f5ff;border-color:var(--purple)}
+      .option.selected{background:var(--pale);border-color:var(--purple)}
+      .option.unavailable{opacity:.55;cursor:default}
+      .option input{margin:5px 0 0;width:19px;height:19px;flex-shrink:0;accent-color:var(--purple)}
+      .letter{font-weight:850;color:var(--purple);margin-right:5px}
+      .hint{margin:10px 0 0;color:var(--muted);font-size:.82rem}
+      button{border-radius:12px;padding:12px 20px;font-weight:750;border:2px solid var(--ink)}
+      .primary{background:var(--purple);color:white;border-color:var(--purple)}
+      .secondary{background:white;color:var(--ink)}
+      button:hover{filter:brightness(.96)}
+      button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--purple);outline-offset:4px}
+      .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+      .error{color:#9e2444;background:var(--pink);padding:12px 15px;border-radius:10px;margin-bottom:14px}
+      [hidden]{display:none!important}
+      #tie-step,#results{margin-top:38px;scroll-margin-top:95px}
+      #tie-step:focus,#results:focus{outline:none}
+      .result-header{background:var(--lime);border:2px solid var(--ink);border-radius:20px;padding:25px}
+      .result-header p:last-child{margin-bottom:0}
+      .tie-box{background:white;border:2px solid var(--purple);border-radius:20px;padding:25px;box-shadow:5px 5px 0 var(--pale)}
+      .tie-options{display:grid;gap:10px}
+      .tie-name{display:block;font-weight:800;color:var(--purple);font-size:.85rem;letter-spacing:.03em}
+      .tie-description{display:block;font-size:.95rem}
+      .fixed-result{background:var(--pale);padding:12px 15px;border-radius:10px}
+      .result-grid{display:grid;gap:18px;margin-top:20px}
+      .result-card{background:white;border:1.5px solid var(--line);border-radius:18px;padding:22px}
+      .result-card.featured{border:2px solid var(--purple);box-shadow:4px 4px 0 var(--pale)}
+      .card-top{margin-bottom:12px}
+      .area{font-size:.75rem;font-weight:850;letter-spacing:.1em;color:var(--purple)}
+      .result-card p{margin:10px 0}
+      .discuss{background:#f6f3ff;border-radius:10px;padding:12px;font-size:.9rem}
+      details{margin-top:24px}
+      summary{cursor:pointer;font-weight:750;padding:13px 0}
+      .score-list{list-style:none;padding:0;display:grid;gap:8px}
+      .score-list li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:7px 0}
+      .reflection{margin-top:25px;background:white;border:1.5px solid var(--line);border-radius:18px;padding:22px}
+      footer{font-size:.82rem;color:var(--muted);margin-top:32px;border-top:1px solid var(--line);padding-top:18px}
+      @media(max-width:580px){
+          .wrap{padding:18px 14px 40px}.hero,.tie-box{padding:23px}
+          fieldset{padding:17px}.topline{align-items:flex-start}
+          .tag{max-width:150px;text-align:center}.option{padding:12px}.sticky{top:5px}
+      }
+      @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  </style>
 </head>
 <body>
 <main class="wrap">
-<div class="topline">
- <span class="brand">Mission: IT entdecken</span>
- <span class="tag">Kein Vorwissen. Kein Notendruck.</span>
-</div>
-<header class="hero">
- <p class="kicker">Deine Interessen. Neue Möglichkeiten.</p>
- <h1>Was macht dich <span>neugierig?</span></h1>
- <p class="lead">Ein kleines Quiz mit überraschenden Wegen in die IT. Du musst weder programmieren können noch ständig am Computer sitzen.</p>
- <p>Hier geht’s darum, was dich interessiert, was du gern machst und was du einmal ausprobieren möchtest.</p>
- <div class="instructions">
-  <h2><span aria-hidden="true">✏️</span> So geht’s · 7 Fragen, etwa 5–7 Minuten</h2>
-  <p class="emphasis"><strong>Wähle bei jeder Frage deine Lieblingsantwort.</strong></p>
-  <p><strong>Zwei Antworten sprechen dich gleich stark an? Du darfst beide ankreuzen!</strong> Pro Frage sind also <strong>eine oder zwei Antworten</strong> möglich.</p>
-  <p>„Das würde ich gern ausprobieren“ zählt genauso wie „Das mache ich schon gern“. Es gibt keine richtigen oder falschen Antworten.</p>
-  <p>Keine Antwort passt genau? Nimm die, die dir am nächsten kommt.</p>
- </div>
- <p class="privacy">Deine Antworten und Ergebnisse werden nur in diesem Browser auf diesem Gerät gespeichert. Das Quiz überträgt sie nicht. Wer denselben Browser benutzt, könnte sie sehen. Auf einem gemeinsam genutzten Gerät: danach „Alles zurücksetzen“. Der Browser kann gespeicherte Daten auch löschen.</p>
-</header>
-<noscript><p class="error">Für die automatische Auswertung braucht dieses Quiz JavaScript. Bitte aktiviere es im Browser.</p></noscript>
-<p class="save-line" id="save-status" role="status"></p>
-<div class="sticky">
- <div class="progress-row"><span id="progress-text">0 von 7 Fragen beantwortet</span><span>In deinem Tempo.</span></div>
- <progress id="progress" max="7" value="0" aria-label="Beantwortete Fragen"></progress>
-</div>
+  <div class="topline">
+    <span class="brand">Mission: IT entdecken</span>
+    <span class="tag">Benötigt kein Vorwissen</span>
+  </div>
+  <header class="hero">
+    <p class="kicker"><span aria-hidden="true">🧭</span> Möglichkeiten in der IT spielerisch entdecken</p>
+    <h1>Was macht dich <span>neugierig?</span></h1>
+    <p class="lead">Ein kleines Quiz mit überraschenden Wegen in die IT. Du musst weder programmieren können noch ständig am Computer sitzen.</p>
+    <p>Hier geht’s darum, was dich interessiert, was du gern machst und was du einmal ausprobieren möchtest.</p>
+    <div class="instructions">
+      <h2><span aria-hidden="true">✏️</span> So geht’s · 7 Fragen, etwa 5–7 Minuten</h2>
+      <p class="emphasis"><strong>Wähle bei jeder Frage deine Lieblingsantwort.</strong></p>
+      <p><strong>Zwei Antworten sprechen dich gleich stark an? Du darfst beide ankreuzen!</strong> Pro Frage sind also <strong>eine oder zwei Antworten</strong> möglich.</p>
+      <p>„Das würde ich gern ausprobieren“ zählt genauso wie „Das mache ich schon gern“. Es gibt keine richtigen oder falschen Antworten.</p>
+      <p>Keine Antwort passt genau? Nimm die, die dir am nächsten kommt.</p>
+    </div>
+    <p class="privacy">Deine Antworten und Ergebnisse werden nur in diesem Browser auf diesem Gerät gespeichert. Das Quiz überträgt sie nicht. Wer denselben Browser benutzt, könnte sie sehen. Auf einem gemeinsam genutzten Gerät: danach „Alles zurücksetzen“. Der Browser kann gespeicherte Daten auch löschen.</p>
+  </header>
+  <noscript><p class="error">Für die automatische Auswertung braucht dieses Quiz JavaScript. Bitte aktiviere es im Browser.</p></noscript>
+  <p class="save-line" id="save-status" role="status"></p>
+  <div class="sticky">
+    <div class="progress-row"><span id="progress-text">0 von 7 Fragen beantwortet</span></div>
+    <progress id="progress" max="7" value="0" aria-label="Beantwortete Fragen"></progress>
+  </div>
 
-<form id="quiz" novalidate>
- <div id="questions"></div>
- <div id="error" class="error" role="alert" hidden></div>
- <div class="actions">
-  <button class="primary" type="submit">Meine Entdeckungswege anzeigen →</button>
-  <button class="secondary" id="reset" type="button">Alles zurücksetzen</button>
- </div>
-</form>
-
-<section id="tie-step" tabindex="-1" aria-labelledby="tie-heading" hidden>
- <div class="tie-box">
-  <p class="kicker">Ein kleiner Zwischenstopp</p>
-  <h2 id="tie-heading"><span aria-hidden="true">🧭</span> Gleichstand! Deine Neugier entscheidet.</h2>
-  <p>Mehrere Bereiche haben bei dir gleich viele Punkte. Du entscheidest, welche du zuerst näher kennenlernen möchtest.</p>
-  <div id="fixed-result" class="fixed-result" hidden></div>
-  <p id="tie-instruction"></p>
-  <p class="note">Das ist keine Entscheidung für einen Beruf. Du wählst nur, was du heute entdecken möchtest. Alle anderen Bereiche kannst du danach ebenfalls ansehen.</p>
-  <form id="tie-form" novalidate>
-   <fieldset>
-    <legend>Welche dieser Bereiche machen dich neugierig?</legend>
-    <div id="tie-options" class="options tie-options"></div>
-    <p class="hint" id="tie-status" role="status"></p>
-   </fieldset>
-   <div id="tie-error" class="error" role="alert" hidden></div>
-   <button class="primary" type="submit">Meine Auswahl entdecken →</button>
+  <form id="quiz" novalidate>
+    <div id="questions"></div>
+    <div id="error" class="error" role="alert" hidden></div>
+    <div class="actions">
+      <button class="primary" type="submit">Meine Entdeckungswege anzeigen →</button>
+      <button class="secondary" id="reset" type="button"><span aria-hidden="true">🗑️</span> Alles zurücksetzen</button>
+    </div>
   </form>
- </div>
-</section>
 
-<section id="results" tabindex="-1" aria-labelledby="results-heading" hidden>
- <div class="result-header">
-  <p class="kicker">Mehr als Code & Kabel</p>
-  <h2 id="results-heading"><span aria-hidden="true">✨</span> Das könntest du entdecken!</h2>
-  <p id="result-intro"></p>
-  <p><strong>Das ist kein Eignungstest.</strong> Deine Auswahl zeigt, was dich heute angesprochen hat – nicht, wie gut du in etwas bist. Auch Bereiche mit wenigen oder keinen Punkten kannst du lernen und mögen.</p>
- </div>
- <div id="featured" class="result-grid"></div>
- <details id="other-results">
-  <summary>Auch die anderen IT-Bereiche entdecken</summary>
-  <div id="others" class="result-grid"></div>
- </details>
- <details>
-  <summary>Meine Punkte ansehen</summary>
-  <p>Jede ausgewählte Antwort zählt einen Punkt. Die Punkte sind keine Noten und keine Prozentangaben zu deiner Eignung. Die zusätzliche Auswahl bei einem Gleichstand verändert sie nicht.</p>
-  <ul id="scores" class="score-list"></ul>
- </details>
- <div class="reflection">
-  <h3>Und jetzt du.</h3>
-  <p><strong>Welchen Bereich würdest du gern ausprobieren?</strong></p>
-  <p>Überlege dir eine Frage für die Diskussion. Du kannst dabei auch erzählen, wenn ein Ergebnis überhaupt nicht zu dir passt.</p>
-  <button class="secondary" id="rechoose" type="button" hidden>Bei Gleichstand anders auswählen</button>
- </div>
-</section>
-<footer>
- Dieses Quiz ist ein Gesprächseinstieg, kein wissenschaftlich validierter Berufstest. IT-Berufe überschneiden sich und brauchen unterschiedliche Interessen und Fähigkeiten. Dein Weg muss mit 13 noch nicht feststehen.
-</footer>
+  <section id="tie-step" tabindex="-1" aria-labelledby="tie-heading" hidden>
+    <div class="tie-box">
+      <p class="kicker">Ein kleiner Zwischenstopp</p>
+      <h2 id="tie-heading"><span aria-hidden="true">🧭</span> Gleichstand! Deine Neugier entscheidet.</h2>
+      <p>Mehrere Bereiche haben bei dir gleich viele Punkte. Du entscheidest, welche du zuerst näher kennenlernen möchtest.</p>
+      <div id="fixed-result" class="fixed-result" hidden></div>
+      <p id="tie-instruction"></p>
+      <p class="note">Das ist keine Entscheidung für einen Beruf. Du wählst nur, was du heute entdecken möchtest. Alle anderen Bereiche kannst du danach ebenfalls ansehen.</p>
+      <form id="tie-form" novalidate>
+        <fieldset>
+          <legend>Welche dieser Bereiche machen dich neugierig?</legend>
+          <div id="tie-options" class="options tie-options"></div>
+          <p class="hint" id="tie-status" role="status"></p>
+        </fieldset>
+        <div id="tie-error" class="error" role="alert" hidden></div>
+        <button class="primary" type="submit">Meine Auswahl entdecken →</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="results" tabindex="-1" aria-labelledby="results-heading" hidden>
+    <div class="result-header">
+      <p class="kicker">Mehr als Code & Kabel</p>
+      <h2 id="results-heading"><span aria-hidden="true">✨</span> Das könntest du entdecken!</h2>
+      <p id="result-intro"></p>
+      <p><strong>Das ist kein Eignungstest.</strong> Deine Auswahl zeigt, was dich heute angesprochen hat – nicht, wie gut du in etwas bist. Auch Bereiche mit wenigen oder keinen Punkten kannst du lernen und mögen.</p>
+    </div>
+    <div id="featured" class="result-grid"></div>
+    <details id="other-results">
+      <summary>Auch die anderen IT-Bereiche entdecken</summary>
+      <div id="others" class="result-grid"></div>
+    </details>
+    <details>
+      <summary>Meine Punkte ansehen</summary>
+      <p>Jede ausgewählte Antwort zählt einen Punkt. Die Punkte sind keine Noten und keine Prozentangaben zu deiner Eignung. Die zusätzliche Auswahl bei einem Gleichstand verändert sie nicht.</p>
+      <ul id="scores" class="score-list"></ul>
+    </details>
+    <div class="reflection">
+      <h3>Und jetzt du.</h3>
+      <p><strong>Welchen Bereich würdest du gern ausprobieren?</strong></p>
+      <p>Überlege dir eine Frage für die Diskussion. Du kannst dabei auch erzählen, wenn ein Ergebnis überhaupt nicht zu dir passt.</p>
+      <button class="secondary" id="rechoose" type="button" hidden>Bei Gleichstand anders auswählen</button>
+    </div>
+  </section>
+  <footer>
+    Dieses Quiz ist ein Gesprächseinstieg, kein wissenschaftlich validierter Berufstest. IT-Berufe überschneiden sich und kombinieren unterschiedliche Interessen und Fähigkeiten.
+  </footer>
 </main>
 
 <script>
-"use strict";
+    "use strict";
 
-const STORAGE_KEY="it-entdeckungsquiz-v2";
-const OLD_STORAGE_KEY="it-entdeckungsquiz-v1";
+    const STORAGE_KEY="it-entdeckungsquiz-v2";
+    const OLD_STORAGE_KEY="it-entdeckungsquiz-v1";
 
-const QUESTIONS=[
- {title:"Eure Klasse organisiert ein kleines Fest. Wobei würdest du am liebsten mitmachen?",options:[
-  ["Gemeinsam planen: Was brauchen wir, wer macht was und wann muss es fertig sein?","PLANEN"],
-  ["Einladungen, Plakate oder die Deko gestalten.","GESTALTEN"],
-  ["Musik und Lautsprecher zum Laufen bringen.","TECHNIK"],
-  ["Eine Abstimmung machen und herausfinden, was die Klasse sich wünscht.","DATEN"]
- ]},
- {title:"Du probierst ein neues Brett- oder Kartenspiel aus. Was könnte dir daran Spaß machen?",options:[
-  ["Eigene Regeln erfinden und schauen, ob das Spiel damit besser wird.","PROGRAMMIEREN"],
-  ["Verschiedene Spielzüge ausprobieren: Gibt es einen Trick, der besonders gut funktioniert?","FORSCHEN"],
-  ["Lücken in den Regeln entdecken, mit denen jemand unfair gewinnen könnte.","SCHÜTZEN"],
-  ["Überlegen, wie man die Anleitung verständlicher machen könnte.","GESTALTEN"]
- ]},
- {title:"Ihr habt eine knifflige Gruppenaufgabe. Alle reden durcheinander, und ihr kommt nicht weiter. Was würdest du am ehesten versuchen?",options:[
-  ["Fragen: „Was wollen wir eigentlich schaffen, und was machen wir als Nächstes?“","PLANEN"],
-  ["Die bisherigen Ideen vergleichen: Was spricht dafür, was dagegen?","DATEN"],
-  ["Die Aufgabe in kleinere Schritte zerlegen und einen nach dem anderen lösen.","PROGRAMMIEREN"],
-  ["Nicht nur darüber reden, sondern mit den vorhandenen Sachen etwas ausprobieren.","TECHNIK"]
- ]},
- {title:"Welches dieser Komplimente würde dich besonders freuen?",note:"Du musst es noch nicht bekommen haben!",options:[
-  ["„Du kannst Sachen so erklären oder zeigen, dass ich sie endlich verstehe.“","GESTALTEN"],
-  ["„Dir fällt auf, wenn wir etwas Wichtiges übersehen haben, das schiefgehen könnte.“","SCHÜTZEN"],
-  ["„Du stellst Fragen, auf die ich selbst nie gekommen wäre.“","FORSCHEN"],
-  ["„Du merkst, wenn Zahlen oder Behauptungen nicht zusammenpassen.“","DATEN"]
- ]},
- {title:"Etwas funktioniert nicht so, wie du es erwartet hast. Du hast Zeit und möchtest der Sache nachgehen. Was klingt am ehesten nach dir?",options:[
-  ["Ich schaue mir die Teile und Verbindungen an. Vielleicht sitzt etwas falsch oder fehlt.","TECHNIK"],
-  ["Ich gehe den Ablauf Schritt für Schritt durch: An welcher Stelle passiert etwas anderes als geplant?","PROGRAMMIEREN"],
-  ["Ich verändere immer nur eine Sache und schaue, was dann passiert.","FORSCHEN"],
-  ["Ich bespreche mit anderen, was wir versuchen könnten, und wir teilen die Aufgaben auf.","PLANEN"]
- ]},
- {title:"Vier Mini-Challenges stehen zur Auswahl. Welche würdest du am liebsten ausprobieren?",options:[
-  ["Eure Klasse wurde nach ihrer Lieblingsmusik gefragt. Schau dir die Antworten an: Was ist besonders beliebt? Was überrascht dich?","DATEN"],
-  ["Woran erinnern wir uns besser: an Bilder oder an Wörter? Denk dir einen kleinen Test aus und probiere es aus.","FORSCHEN"],
-  ["Du willst bei einer unverbindlichen Übung an eurer Schule mitmachen. Wie würdest du die Infos auf der Schulwebsite gestalten, damit man schnell sieht: Was gibt’s, wann findet’s statt und wie mache ich mit?","GESTALTEN"],
-  ["Eine Nachricht verspricht einen tollen Gewinn. Echt oder eine Falle? Suche nach Hinweisen.","SCHÜTZEN"]
- ]},
- {title:"Du hast einen freien Nachmittag und kannst etwas Neues ausprobieren. Worauf hättest du am ehesten Lust?",options:[
-  ["Ein Rätsel mit klaren Regeln lösen – oder selbst eines erfinden.","PROGRAMMIEREN"],
-  ["Mit Bauteilen etwas zusammensetzen und zum Funktionieren bringen.","TECHNIK"],
-  ["Mit anderen eine kleine Aktion auf die Beine stellen.","PLANEN"],
-  ["Bei einer Schatzsuche überlegen, wie man das Versteck vor ungebetenen Gästen schützt.","SCHÜTZEN"]
- ]}
-];
+    const QUESTIONS=[
+        {title:"Eure Klasse organisiert ein kleines Fest. Wobei würdest du am liebsten mitmachen?",options:[
+                ["Gemeinsam planen: Was brauchen wir, wer macht was und wann muss es fertig sein?","PLANEN"],
+                ["Einladungen, Plakate oder die Deko gestalten.","GESTALTEN"],
+                ["Musik und Lautsprecher zum Laufen bringen.","TECHNIK"],
+                ["Eine Abstimmung machen und herausfinden, was die Klasse sich wünscht.","DATEN"]
+            ]},
+        {title:"Du probierst ein neues Brett- oder Kartenspiel aus. Was könnte dir daran Spaß machen?",options:[
+                ["Eigene Regeln erfinden und schauen, ob das Spiel damit besser wird.","PROGRAMMIEREN"],
+                ["Verschiedene Spielzüge ausprobieren: Gibt es einen Trick, der besonders gut funktioniert?","FORSCHEN"],
+                ["Lücken in den Regeln entdecken, mit denen jemand unfair gewinnen könnte.","SCHÜTZEN"],
+                ["Überlegen, wie man die Anleitung verständlicher machen könnte.","GESTALTEN"]
+            ]},
+        {title:"Ihr habt eine knifflige Gruppenaufgabe. Alle reden durcheinander, und ihr kommt nicht weiter. Was würdest du am ehesten versuchen?",options:[
+                ["Fragen: „Was wollen wir eigentlich schaffen, und was machen wir als Nächstes?“","PLANEN"],
+                ["Die bisherigen Ideen vergleichen: Was spricht dafür, was dagegen?","DATEN"],
+                ["Die Aufgabe in kleinere Schritte zerlegen und einen nach dem anderen lösen.","PROGRAMMIEREN"],
+                ["Nicht nur darüber reden, sondern mit den vorhandenen Sachen etwas ausprobieren.","TECHNIK"]
+            ]},
+        {title:"Welches dieser Komplimente würde dich besonders freuen?",note:"Du musst es noch nicht bekommen haben!",options:[
+                ["„Du kannst Sachen so erklären oder zeigen, dass ich sie endlich verstehe.“","GESTALTEN"],
+                ["„Dir fällt auf, wenn wir etwas Wichtiges übersehen haben, das schiefgehen könnte.“","SCHÜTZEN"],
+                ["„Du stellst Fragen, auf die ich selbst nie gekommen wäre.“","FORSCHEN"],
+                ["„Du merkst, wenn Zahlen oder Behauptungen nicht zusammenpassen.“","DATEN"]
+            ]},
+        {title:"Etwas funktioniert nicht so, wie du es erwartet hast. Du hast Zeit und möchtest der Sache nachgehen. Was klingt am ehesten nach dir?",options:[
+                ["Ich schaue mir die Teile und Verbindungen an. Vielleicht sitzt etwas falsch oder fehlt.","TECHNIK"],
+                ["Ich gehe den Ablauf Schritt für Schritt durch: An welcher Stelle passiert etwas anderes als geplant?","PROGRAMMIEREN"],
+                ["Ich verändere immer nur eine Sache und schaue, was dann passiert.","FORSCHEN"],
+                ["Ich bespreche mit anderen, was wir versuchen könnten, und wir teilen die Aufgaben auf.","PLANEN"]
+            ]},
+        {title:"Vier Mini-Challenges stehen zur Auswahl. Welche würdest du am liebsten ausprobieren?",options:[
+                ["Eure Klasse wurde nach ihrer Lieblingsmusik gefragt. Schau dir die Antworten an: Was ist besonders beliebt? Was überrascht dich?","DATEN"],
+                ["Woran erinnern wir uns besser: an Bilder oder an Wörter? Denk dir einen kleinen Test aus und probiere es aus.","FORSCHEN"],
+                ["Du willst bei einer unverbindlichen Übung an eurer Schule mitmachen. Wie würdest du die Infos auf der Schulwebsite gestalten, damit man schnell sieht: Was gibt’s, wann findet’s statt und wie mache ich mit?","GESTALTEN"],
+                ["Eine Nachricht verspricht einen tollen Gewinn. Echt oder eine Falle? Suche nach Hinweisen.","SCHÜTZEN"]
+            ]},
+        {title:"Du hast einen freien Nachmittag und kannst etwas Neues ausprobieren. Worauf hättest du am ehesten Lust?",options:[
+                ["Ein Rätsel mit klaren Regeln lösen – oder selbst eines erfinden.","PROGRAMMIEREN"],
+                ["Mit Bauteilen etwas zusammensetzen und zum Funktionieren bringen.","TECHNIK"],
+                ["Mit anderen eine kleine Aktion auf die Beine stellen.","PLANEN"],
+                ["Bei einer Schatzsuche überlegen, wie man das Versteck vor ungebetenen Gästen schützt.","SCHÜTZEN"]
+            ]}
+    ];
 
-const PROFILES={
- PLANEN:{
-  short:"Ideen gemeinsam umsetzen und den Überblick behalten",
-  title:"Gemeinsam aus einer Idee etwas machen",
-  interest:"Du hast Antworten gewählt, bei denen es darum geht, gemeinsam voranzukommen und den Überblick zu behalten.",
-  connection:"Bevor eine App entsteht, muss jemand klären: Was soll sie können? Wer braucht sie? Wie gehen wir vor?",
-  career:"In der Business Analyse geht es darum, Bedürfnisse und Probleme zu verstehen. Im IT-Projektmanagement werden die Arbeit und die Zusammenarbeit organisiert.",
-  question:"Was kann man tun, wenn unterschiedliche Menschen ganz unterschiedliche Wünsche an eine App haben?"
- },
- GESTALTEN:{
-  short:"Apps und Websites verständlich und gut benutzbar machen",
-  title:"Dinge verständlich und gut benutzbar machen",
-  interest:"Du hast Antworten gewählt, bei denen Gestaltung, Orientierung oder verständliche Erklärungen wichtig sind.",
-  connection:"Bei einer App reicht es nicht, dass sie funktioniert. Menschen sollen auch verstehen, wie sie sie benutzen können.",
-  career:"Damit beschäftigen sich beispielsweise UX/UI-Design und digitale Barrierefreiheit. Es geht nicht nur um schöne Farben, sondern auch um klare Abläufe und unterschiedliche Bedürfnisse.",
-  question:"Wie findet man heraus, ob andere Menschen eine App wirklich verstehen?"
- },
- TECHNIK:{
-  short:"Geräte und Systeme verbinden und zum Laufen bringen",
-  title:"Teile zusammenbringen und Dinge zum Laufen bringen",
-  interest:"Du hast Antworten gewählt, bei denen du etwas praktisch ausprobieren oder verstehen möchtest, wie Teile zusammenarbeiten.",
-  connection:"Geräte, Netzwerke und digitale Dienste müssen eingerichtet werden und zuverlässig funktionieren.",
-  career:"Das gehört beispielsweise zur Systemintegration, Netzwerktechnik und zum IT-Betrieb.",
-  question:"Wie findet man einen Fehler, wenn viele Geräte und Systeme miteinander verbunden sind?"
- },
- DATEN:{
-  short:"Muster finden und Informationen hinterfragen",
-  title:"Genau hinschauen, statt einfach etwas zu behaupten",
-  interest:"Du hast Antworten gewählt, bei denen Informationen verglichen, gesammelt oder hinterfragt werden.",
-  connection:"Mit Daten lässt sich zum Beispiel untersuchen, wann Busse voll sind oder an welcher Stelle viele Menschen eine App verlassen.",
-  career:"In der Datenanalyse werden Informationen ausgewertet. Dabei ist auch wichtig: Welche Daten fehlen? Was lässt sich daraus wirklich schließen?",
-  question:"Können Zahlen richtig sein und trotzdem einen falschen Eindruck vermitteln?"
- },
- PROGRAMMIEREN:{
-  short:"Eigene Programme bauen und Aufgaben Schritt für Schritt lösen",
-  title:"Regeln, Abläufe und eigene Lösungen entwickeln",
-  interest:"Du hast Antworten gewählt, bei denen du Regeln verändern oder Aufgaben Schritt für Schritt angehen möchtest.",
-  connection:"Beim Programmieren beschreibst du einem Computer genau, was er tun soll. Daraus können Spiele, Apps und viele andere Programme entstehen.",
-  career:"Das gehört zur Softwareentwicklung. Eigene Ideen ausprobieren und Fehler suchen sind ebenfalls Teil der Arbeit.",
-  question:"Was kann man tun, wenn ein Programm nicht macht, was es soll?"
- },
- FORSCHEN:{
-  short:"Neue Fragen stellen und mit eigenen Experimenten untersuchen",
-  title:"Fragen stellen, deren Antwort noch offen ist",
-  interest:"Du hast Antworten gewählt, bei denen du etwas genauer untersuchen oder verschiedene Möglichkeiten testen möchtest.",
-  connection:"In der Forschung werden neue Fragen untersucht: Wie lernen Computer? Wie können Roboter sich orientieren? Wie arbeiten Menschen und Technik gut zusammen?",
-  career:"Das sind Beispiele für Informatikforschung, KI-Forschung und Robotikforschung. Geforscht wird unter anderem an Hochschulen, Forschungsinstituten und in Unternehmen.",
-  question:"Was passiert, wenn ein Experiment die ursprüngliche Vermutung nicht bestätigt?"
- },
- SCHÜTZEN:{
-  short:"Digitale Fallen und Schwachstellen erkennen und Schutz entwickeln",
-  title:"Schwachstellen entdecken und Risiken ernst nehmen",
-  interest:"Du hast Antworten gewählt, bei denen du auf mögliche Probleme, Täuschungen oder Lücken achtest.",
-  connection:"Digitale Systeme sollen Menschen und ihre Informationen schützen. Dazu müssen Risiken erkannt und Schutzmaßnahmen entwickelt werden.",
-  career:"Das gehört zur IT-Sicherheit. Sicherheitslücken werden nur dort getestet, wo es ausdrücklich erlaubt ist.",
-  question:"Wie kann man prüfen, ob ein System sicher ist, ohne dabei Schaden anzurichten?"
- }
-};
+    const PROFILES={
+        PLANEN:{
+            short:"Ideen gemeinsam umsetzen und den Überblick behalten",
+            title:"Gemeinsam aus einer Idee etwas machen",
+            interest:"Du hast Antworten gewählt, bei denen es darum geht, gemeinsam voranzukommen und den Überblick zu behalten.",
+            connection:"Bevor eine App entsteht, muss jemand klären: Was soll sie können? Wer braucht sie? Wie gehen wir vor?",
+            career:"In der Business Analyse geht es darum, Bedürfnisse und Probleme zu verstehen. Im IT-Projektmanagement werden die Arbeit und die Zusammenarbeit organisiert.",
+            question:"Was kann man tun, wenn unterschiedliche Menschen ganz unterschiedliche Wünsche an eine App haben?"
+        },
+        GESTALTEN:{
+            short:"Apps und Websites verständlich und gut benutzbar machen",
+            title:"Dinge verständlich und gut benutzbar machen",
+            interest:"Du hast Antworten gewählt, bei denen Gestaltung, Orientierung oder verständliche Erklärungen wichtig sind.",
+            connection:"Bei einer App reicht es nicht, dass sie funktioniert. Menschen sollen auch verstehen, wie sie sie benutzen können.",
+            career:"Damit beschäftigen sich beispielsweise UX/UI-Design und digitale Barrierefreiheit. Es geht nicht nur um schöne Farben, sondern auch um klare Abläufe und unterschiedliche Bedürfnisse.",
+            question:"Wie findet man heraus, ob andere Menschen eine App wirklich verstehen?"
+        },
+        TECHNIK:{
+            short:"Geräte und Systeme verbinden und zum Laufen bringen",
+            title:"Teile zusammenbringen und Dinge zum Laufen bringen",
+            interest:"Du hast Antworten gewählt, bei denen du etwas praktisch ausprobieren oder verstehen möchtest, wie Teile zusammenarbeiten.",
+            connection:"Geräte, Netzwerke und digitale Dienste müssen eingerichtet werden und zuverlässig funktionieren.",
+            career:"Das gehört beispielsweise zur Systemintegration, Netzwerktechnik und zum IT-Betrieb.",
+            question:"Wie findet man einen Fehler, wenn viele Geräte und Systeme miteinander verbunden sind?"
+        },
+        DATEN:{
+            short:"Muster finden und Informationen hinterfragen",
+            title:"Genau hinschauen, statt einfach etwas zu behaupten",
+            interest:"Du hast Antworten gewählt, bei denen Informationen verglichen, gesammelt oder hinterfragt werden.",
+            connection:"Mit Daten lässt sich zum Beispiel untersuchen, wann Busse voll sind oder an welcher Stelle viele Menschen eine App verlassen.",
+            career:"In der Datenanalyse werden Informationen ausgewertet. Dabei ist auch wichtig: Welche Daten fehlen? Was lässt sich daraus wirklich schließen?",
+            question:"Können Zahlen richtig sein und trotzdem einen falschen Eindruck vermitteln?"
+        },
+        PROGRAMMIEREN:{
+            short:"Eigene Programme bauen und Aufgaben Schritt für Schritt lösen",
+            title:"Regeln, Abläufe und eigene Lösungen entwickeln",
+            interest:"Du hast Antworten gewählt, bei denen du Regeln verändern oder Aufgaben Schritt für Schritt angehen möchtest.",
+            connection:"Beim Programmieren beschreibst du einem Computer genau, was er tun soll. Daraus können Spiele, Apps und viele andere Programme entstehen.",
+            career:"Das gehört zur Softwareentwicklung. Eigene Ideen ausprobieren und Fehler suchen sind ebenfalls Teil der Arbeit.",
+            question:"Was kann man tun, wenn ein Programm nicht macht, was es soll?"
+        },
+        FORSCHEN:{
+            short:"Neue Fragen stellen und mit eigenen Experimenten untersuchen",
+            title:"Fragen stellen, deren Antwort noch offen ist",
+            interest:"Du hast Antworten gewählt, bei denen du etwas genauer untersuchen oder verschiedene Möglichkeiten testen möchtest.",
+            connection:"In der Forschung werden neue Fragen untersucht: Wie lernen Computer? Wie können Roboter sich orientieren? Wie arbeiten Menschen und Technik gut zusammen?",
+            career:"Das sind Beispiele für Informatikforschung, KI-Forschung und Robotikforschung. Geforscht wird unter anderem an Hochschulen, Forschungsinstituten und in Unternehmen.",
+            question:"Was passiert, wenn ein Experiment die ursprüngliche Vermutung nicht bestätigt?"
+        },
+        SCHÜTZEN:{
+            short:"Digitale Fallen und Schwachstellen erkennen und Schutz entwickeln",
+            title:"Schwachstellen entdecken und Risiken ernst nehmen",
+            interest:"Du hast Antworten gewählt, bei denen du auf mögliche Probleme, Täuschungen oder Lücken achtest.",
+            connection:"Digitale Systeme sollen Menschen und ihre Informationen schützen. Dazu müssen Risiken erkannt und Schutzmaßnahmen entwickelt werden.",
+            career:"Das gehört zur IT-Sicherheit. Sicherheitslücken werden nur dort getestet, wo es ausdrücklich erlaubt ist.",
+            question:"Wie kann man prüfen, ob ein System sicher ist, ohne dabei Schaden anzurichten?"
+        }
+    };
 
-const $=id=>document.getElementById(id);
-let answers=QUESTIONS.map(()=>[]);
-let selectedFields=[];
-let resultsShown=false;
-let tieChoices=[];
-let storageAvailable=true;
+    const $=id=>document.getElementById(id);
+    let answers=QUESTIONS.map(()=>[]);
+    let selectedFields=[];
+    let resultsShown=false;
+    let tieChoices=[];
+    let storageAvailable=true;
 
-function calculate(){
- const scores=Object.fromEntries(Object.keys(PROFILES).map(key=>[key,0]));
- answers.forEach((choices,q)=>choices.forEach(a=>scores[QUESTIONS[q].options[a][1]]++));
- return scores;
-}
+    function calculate(){
+        const scores=Object.fromEntries(Object.keys(PROFILES).map(key=>[key,0]));
+        answers.forEach((choices,q)=>choices.forEach(a=>scores[QUESTIONS[q].options[a][1]]++));
+        return scores;
+    }
 
-function ranking(){
- const scores=calculate();
- const ranked=Object.keys(PROFILES).sort((a,b)=>scores[b]-scores[a]);
- const cutoff=scores[ranked[1]];
- const candidates=ranked.filter(key=>scores[key]>=cutoff);
- const fixed=ranked.filter(key=>scores[key]>cutoff);
- const tied=ranked.filter(key=>scores[key]===cutoff);
- return {scores,ranked,candidates,fixed,tied,needsChoice:candidates.length>3};
-}
+    function ranking(){
+        const scores=calculate();
+        const ranked=Object.keys(PROFILES).sort((a,b)=>scores[b]-scores[a]);
+        const cutoff=scores[ranked[1]];
+        const candidates=ranked.filter(key=>scores[key]>=cutoff);
+        const fixed=ranked.filter(key=>scores[key]>cutoff);
+        const tied=ranked.filter(key=>scores[key]===cutoff);
+        return {scores,ranked,candidates,fixed,tied,needsChoice:candidates.length>3};
+    }
 
-function validSelection(fields){
- if(!Array.isArray(fields)||new Set(fields).size!==fields.length)return false;
- const r=ranking();
- if(!r.needsChoice){
-  return fields.length===r.candidates.length&&fields.every(key=>r.candidates.includes(key));
- }
- return fields.length>=2&&fields.length<=3
-  &&r.fixed.every(key=>fields.includes(key))
-  &&fields.every(key=>r.candidates.includes(key));
-}
+    function validSelection(fields){
+        if(!Array.isArray(fields)||new Set(fields).size!==fields.length)return false;
+        const r=ranking();
+        if(!r.needsChoice){
+            return fields.length===r.candidates.length&&fields.every(key=>r.candidates.includes(key));
+        }
+        return fields.length>=2&&fields.length<=3
+            &&r.fixed.every(key=>fields.includes(key))
+            &&fields.every(key=>r.candidates.includes(key));
+    }
 
-function save(){
- try{
-  localStorage.setItem(STORAGE_KEY,JSON.stringify({
-   version:2,answers,resultsShown,selectedFields,tieChoices,
-   scores:resultsShown?calculate():null
-  }));
-  storageAvailable=true;
-  $("save-status").textContent="Nur in diesem Browser gespeichert. Du kannst jederzeit zurücksetzen.";
- }catch(e){
-  storageAvailable=false;
-  $("save-status").textContent="Der Browser erlaubt gerade kein lokales Speichern. Das Quiz funktioniert trotzdem; beim Schließen gehen deine Antworten verloren.";
- }
-}
+    function save(){
+        try{
+            localStorage.setItem(STORAGE_KEY,JSON.stringify({
+                version:2,answers,resultsShown,selectedFields,tieChoices,
+                scores:resultsShown?calculate():null
+            }));
+            storageAvailable=true;
+            $("save-status").textContent="Nur in diesem Browser gespeichert. Du kannst jederzeit zurücksetzen.";
+        }catch(e){
+            storageAvailable=false;
+            $("save-status").textContent="Der Browser erlaubt gerade kein lokales Speichern. Das Quiz funktioniert trotzdem; beim Schließen gehen deine Antworten verloren.";
+        }
+    }
 
-function load(){
- try{
-  const raw=localStorage.getItem(STORAGE_KEY);
-  if(!raw)return;
-  const state=JSON.parse(raw);
-  if(state.version!==2||!Array.isArray(state.answers)||state.answers.length!==QUESTIONS.length)return;
-  const valid=state.answers.every(row=>
-   Array.isArray(row)&&row.length<=2&&new Set(row).size===row.length
-   &&row.every(n=>Number.isInteger(n)&&n>=0&&n<4)
-  );
-  if(!valid)return;
-  answers=state.answers;
-  const r=ranking();
-  if(Array.isArray(state.tieChoices)){
-   tieChoices=[...new Set(state.tieChoices)]
-    .filter(key=>r.tied.includes(key)).slice(0,3-r.fixed.length);
-  }
-  if(state.resultsShown===true&&answers.every(row=>row.length>0)&&validSelection(state.selectedFields)){
-   selectedFields=state.selectedFields;
-   resultsShown=true;
-  }
-  $("save-status").textContent="Deine zuletzt gespeicherten Antworten wurden in diesem Browser wiedergefunden.";
- }catch(e){
-  storageAvailable=false;
-  $("save-status").textContent="Lokales Speichern ist möglicherweise nicht verfügbar. Du kannst das Quiz trotzdem nutzen.";
- }
-}
+    function load(){
+        try{
+            const raw=localStorage.getItem(STORAGE_KEY);
+            if(!raw)return;
+            const state=JSON.parse(raw);
+            if(state.version!==2||!Array.isArray(state.answers)||state.answers.length!==QUESTIONS.length)return;
+            const valid=state.answers.every(row=>
+                Array.isArray(row)&&row.length<=2&&new Set(row).size===row.length
+                &&row.every(n=>Number.isInteger(n)&&n>=0&&n<4)
+            );
+            if(!valid)return;
+            answers=state.answers;
+            const r=ranking();
+            if(Array.isArray(state.tieChoices)){
+                tieChoices=[...new Set(state.tieChoices)]
+                    .filter(key=>r.tied.includes(key)).slice(0,3-r.fixed.length);
+            }
+            if(state.resultsShown===true&&answers.every(row=>row.length>0)&&validSelection(state.selectedFields)){
+                selectedFields=state.selectedFields;
+                resultsShown=true;
+            }
+            $("save-status").textContent="Deine zuletzt gespeicherten Antworten wurden in diesem Browser wiedergefunden.";
+        }catch(e){
+            storageAvailable=false;
+            $("save-status").textContent="Lokales Speichern ist möglicherweise nicht verfügbar. Du kannst das Quiz trotzdem nutzen.";
+        }
+    }
 
-function makeQuestions(){
- QUESTIONS.forEach((question,q)=>{
-  const field=document.createElement("fieldset");
-  field.id="question-"+q;
-  field.setAttribute("aria-describedby","hint-"+q);
-  const legend=document.createElement("legend");
-  const number=document.createElement("span");
-  number.className="num";number.textContent=q+1;
-  legend.append(number,document.createTextNode(" "+question.title));
-  field.append(legend);
-  if(question.note){
-   const note=document.createElement("p");
-   note.className="note";note.textContent=question.note;field.append(note);
-  }
-  const options=document.createElement("div");options.className="options";
-  question.options.forEach(([text],a)=>{
-   const label=document.createElement("label");label.className="option";
-   const input=document.createElement("input");
-   input.type="checkbox";input.name="q"+q;input.value=a;
-   input.id="q"+q+"a"+a;input.checked=answers[q].includes(a);
-   const content=document.createElement("span");
-   const letter=document.createElement("span");
-   letter.className="letter";letter.textContent=String.fromCharCode(65+a);
-   content.append(letter,document.createTextNode(" "+text));
-   label.append(input,content);options.append(label);
-   input.addEventListener("change",()=>{
-    const choices=Array.from(field.querySelectorAll("input:checked")).map(i=>Number(i.value));
-    if(choices.length>2){input.checked=false;return;}
-    answers[q]=choices;
-    resultsShown=false;selectedFields=[];tieChoices=[];
-    $("results").hidden=true;$("tie-step").hidden=true;$("error").hidden=true;
-    update();save();
-   });
-  });
-  field.append(options);
-  const hint=document.createElement("p");
-  hint.className="hint";hint.id="hint-"+q;field.append(hint);
-  $("questions").append(field);
- });
-}
+    function makeQuestions(){
+        QUESTIONS.forEach((question,q)=>{
+            const field=document.createElement("fieldset");
+            field.id="question-"+q;
+            field.setAttribute("aria-describedby","hint-"+q);
+            const legend=document.createElement("legend");
+            const number=document.createElement("span");
+            number.className="num";number.textContent=q+1;
+            legend.append(number,document.createTextNode(" "+question.title));
+            field.append(legend);
+            if(question.note){
+                const note=document.createElement("p");
+                note.className="note";note.textContent=question.note;field.append(note);
+            }
+            const options=document.createElement("div");options.className="options";
+            question.options.forEach(([text],a)=>{
+                const label=document.createElement("label");label.className="option";
+                const input=document.createElement("input");
+                input.type="checkbox";input.name="q"+q;input.value=a;
+                input.id="q"+q+"a"+a;input.checked=answers[q].includes(a);
+                const content=document.createElement("span");
+                const letter=document.createElement("span");
+                letter.className="letter";letter.textContent=String.fromCharCode(65+a);
+                content.append(letter,document.createTextNode(" "+text));
+                label.append(input,content);options.append(label);
+                input.addEventListener("change",()=>{
+                    const choices=Array.from(field.querySelectorAll("input:checked")).map(i=>Number(i.value));
+                    if(choices.length>2){input.checked=false;return;}
+                    answers[q]=choices;
+                    resultsShown=false;selectedFields=[];tieChoices=[];
+                    $("results").hidden=true;$("tie-step").hidden=true;$("error").hidden=true;
+                    update();save();
+                });
+            });
+            field.append(options);
+            const hint=document.createElement("p");
+            hint.className="hint";hint.id="hint-"+q;field.append(hint);
+            $("questions").append(field);
+        });
+    }
 
-function update(){
- const count=answers.filter(row=>row.length>0).length;
- $("progress").value=count;
- $("progress-text").textContent=count+" von 7 Fragen beantwortet";
- QUESTIONS.forEach((_,q)=>{
-  const full=answers[q].length===2;
-  document.querySelectorAll("#question-"+q+" input").forEach(input=>{
-   input.disabled=full&&!input.checked;
-   input.parentElement.classList.toggle("selected",input.checked);
-   input.parentElement.classList.toggle("unavailable",input.disabled);
-  });
-  $("hint-"+q).textContent=full
-   ?"Zwei Antworten gewählt. Zum Wechseln zuerst ein Häkchen entfernen."
-   :answers[q].length===1
-    ?"Eine Antwort gewählt. Wenn dich eine zweite gleich stark anspricht, darfst du sie zusätzlich ankreuzen."
-    :"Wähle deine Lieblingsantwort. Bei Gleichstand sind zwei Häkchen erlaubt.";
- });
-}
+    function update(){
+        const count=answers.filter(row=>row.length>0).length;
+        $("progress").value=count;
+        $("progress-text").textContent=count+" von 7 Fragen beantwortet";
+        QUESTIONS.forEach((_,q)=>{
+            const full=answers[q].length===2;
+            document.querySelectorAll("#question-"+q+" input").forEach(input=>{
+                input.disabled=full&&!input.checked;
+                input.parentElement.classList.toggle("selected",input.checked);
+                input.parentElement.classList.toggle("unavailable",input.disabled);
+            });
+            $("hint-"+q).textContent=full
+                ?"Zwei Antworten gewählt. Zum Wechseln zuerst ein Häkchen entfernen."
+                :answers[q].length===1
+                    ?"Eine Antwort gewählt. Wenn dich eine zweite gleich stark anspricht, darfst du sie zusätzlich ankreuzen."
+                    :"Wähle deine Lieblingsantwort. Bei Gleichstand sind zwei Häkchen erlaubt.";
+        });
+    }
 
-function focusSection(id){
- $(id).focus();
- $(id).scrollIntoView({
-  behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",
-  block:"start"
- });
-}
+    function focusSection(id){
+        $(id).focus();
+        $(id).scrollIntoView({
+            behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",
+            block:"start"
+        });
+    }
 
-function updateTie(){
- const r=ranking();
- const maximum=3-r.fixed.length;
- const minimum=2-r.fixed.length;
- const full=tieChoices.length>=maximum;
- document.querySelectorAll("#tie-options input").forEach(input=>{
-  input.disabled=full&&!input.checked;
-  input.parentElement.classList.toggle("selected",input.checked);
-  input.parentElement.classList.toggle("unavailable",input.disabled);
- });
- $("tie-status").textContent=tieChoices.length+" ausgewählt. "
-  +(full?"Zum Wechseln zuerst ein Häkchen entfernen."
-  :"Wähle "+minimum+" oder "+maximum+" Bereiche aus.");
-}
+    function updateTie(){
+        const r=ranking();
+        const maximum=3-r.fixed.length;
+        const minimum=2-r.fixed.length;
+        const full=tieChoices.length>=maximum;
+        document.querySelectorAll("#tie-options input").forEach(input=>{
+            input.disabled=full&&!input.checked;
+            input.parentElement.classList.toggle("selected",input.checked);
+            input.parentElement.classList.toggle("unavailable",input.disabled);
+        });
+        $("tie-status").textContent=tieChoices.length+" ausgewählt. "
+            +(full?"Zum Wechseln zuerst ein Häkchen entfernen."
+                :"Wähle "+minimum+" oder "+maximum+" Bereiche aus.");
+    }
 
-function showTie(focus){
- const r=ranking();
- resultsShown=false;
- $("results").hidden=true;
- $("tie-error").hidden=true;
- tieChoices=tieChoices.filter(key=>r.tied.includes(key)).slice(0,3-r.fixed.length);
- $("fixed-result").hidden=r.fixed.length===0;
- $("fixed-result").textContent=r.fixed.length
-  ?"Dieser Bereich liegt klar vorn und bleibt dabei: "+r.fixed[0]+" – "+PROFILES[r.fixed[0]].short+"."
-  :"";
- $("tie-instruction").textContent=r.fixed.length
-  ?"Wähle aus den gleichauf liegenden Bereichen noch einen oder zwei aus. So erhältst du insgesamt zwei oder drei Entdeckungswege."
-  :"Wähle aus den gleichauf liegenden Bereichen zwei oder drei aus.";
- $("tie-options").replaceChildren();
- r.tied.forEach(key=>{
-  const label=document.createElement("label");label.className="option";
-  const input=document.createElement("input");
-  input.type="checkbox";input.name="tie";input.value=key;input.checked=tieChoices.includes(key);
-  const text=document.createElement("span");
-  const name=document.createElement("span");name.className="tie-name";name.textContent=key;
-  const description=document.createElement("span");
-  description.className="tie-description";description.textContent=PROFILES[key].short;
-  text.append(name,description);label.append(input,text);
-  $("tie-options").append(label);
-  input.addEventListener("change",()=>{
-   const chosen=Array.from(document.querySelectorAll("#tie-options input:checked")).map(i=>i.value);
-   if(chosen.length>3-r.fixed.length){input.checked=false;return;}
-   tieChoices=chosen;
-   $("tie-error").hidden=true;updateTie();save();
-  });
- });
- updateTie();
- $("tie-step").hidden=false;
- if(focus)focusSection("tie-step");
-}
+    function showTie(focus){
+        const r=ranking();
+        resultsShown=false;
+        $("results").hidden=true;
+        $("tie-error").hidden=true;
+        tieChoices=tieChoices.filter(key=>r.tied.includes(key)).slice(0,3-r.fixed.length);
+        $("fixed-result").hidden=r.fixed.length===0;
+        $("fixed-result").textContent=r.fixed.length
+            ?"Dieser Bereich liegt klar vorn und bleibt dabei: "+r.fixed[0]+" – "+PROFILES[r.fixed[0]].short+"."
+            :"";
+        $("tie-instruction").textContent=r.fixed.length
+            ?"Wähle aus den gleichauf liegenden Bereichen noch einen oder zwei aus. So erhältst du insgesamt zwei oder drei Entdeckungswege."
+            :"Wähle aus den gleichauf liegenden Bereichen zwei oder drei aus.";
+        $("tie-options").replaceChildren();
+        r.tied.forEach(key=>{
+            const label=document.createElement("label");label.className="option";
+            const input=document.createElement("input");
+            input.type="checkbox";input.name="tie";input.value=key;input.checked=tieChoices.includes(key);
+            const text=document.createElement("span");
+            const name=document.createElement("span");name.className="tie-name";name.textContent=key;
+            const description=document.createElement("span");
+            description.className="tie-description";description.textContent=PROFILES[key].short;
+            text.append(name,description);label.append(input,text);
+            $("tie-options").append(label);
+            input.addEventListener("change",()=>{
+                const chosen=Array.from(document.querySelectorAll("#tie-options input:checked")).map(i=>i.value);
+                if(chosen.length>3-r.fixed.length){input.checked=false;return;}
+                tieChoices=chosen;
+                $("tie-error").hidden=true;updateTie();save();
+            });
+        });
+        updateTie();
+        $("tie-step").hidden=false;
+        if(focus)focusSection("tie-step");
+    }
 
-function card(key,featured){
- const p=PROFILES[key];
- const article=document.createElement("article");
- article.className="result-card"+(featured?" featured":"");
- const top=document.createElement("div");top.className="card-top";
- const area=document.createElement("span");area.className="area";area.textContent=key;top.append(area);
- if(featured){
-  const badge=document.createElement("span");badge.className="badge";
-  badge.textContent="Zuerst entdecken";top.append(badge);
- }
- article.append(top);
- const title=document.createElement("h3");title.textContent=p.title;article.append(title);
- if(featured){
-  const interest=document.createElement("p");interest.textContent=p.interest;article.append(interest);
- }
- const connection=document.createElement("p");
- const strong=document.createElement("strong");strong.textContent="Die Verbindung zur IT: ";
- connection.append(strong,document.createTextNode(p.connection));article.append(connection);
- const career=document.createElement("p");career.textContent=p.career;article.append(career);
- const discuss=document.createElement("p");discuss.className="discuss";
- const label=document.createElement("strong");label.textContent="Frage für die Diskussion: ";
- discuss.append(label,document.createTextNode(p.question));article.append(discuss);
- return article;
-}
+    function card(key,featured){
+        const p=PROFILES[key];
+        const article=document.createElement("article");
+        article.className="result-card"+(featured?" featured":"");
+        const top=document.createElement("div");top.className="card-top";
+        const area=document.createElement("span");area.className="area";area.textContent=key;
+        top.append(area);
+        article.append(top);
+        const title=document.createElement("h3");title.textContent=p.title;article.append(title);
+        if(featured){
+            const interest=document.createElement("p");interest.textContent=p.interest;article.append(interest);
+        }
+        const connection=document.createElement("p");
+        const strong=document.createElement("strong");strong.textContent="Die Verbindung zur IT: ";
+        connection.append(strong,document.createTextNode(p.connection));article.append(connection);
+        const career=document.createElement("p");career.textContent=p.career;article.append(career);
+        const discuss=document.createElement("p");discuss.className="discuss";
+        const label=document.createElement("strong");label.textContent="Frage für die Diskussion: ";
+        discuss.append(label,document.createTextNode(p.question));article.append(discuss);
+        return article;
+    }
 
-function showResults(focus){
- const r=ranking();
- const featured=r.ranked.filter(key=>selectedFields.includes(key));
- const others=r.ranked.filter(key=>!selectedFields.includes(key));
- $("featured").replaceChildren(...featured.map(key=>card(key,true)));
- $("others").replaceChildren(...others.map(key=>card(key,false)));
- $("other-results").open=false;
- $("result-intro").textContent=r.needsChoice
-  ?"Diese Entdeckungswege ergeben sich aus deinen Antworten und deiner zusätzlichen Auswahl beim Gleichstand. Die anderen Bereiche bleiben genauso offen für dich."
-  :"Diese Bereiche haben bei dir die höchsten Punktzahlen. Lies sie als Einladung zum Ausprobieren – nicht als festgelegten Berufsweg.";
- $("scores").replaceChildren(...r.ranked.map(key=>{
-  const li=document.createElement("li");
-  const label=document.createElement("span");label.textContent=key;
-  const value=document.createElement("strong");
-  value.textContent=r.scores[key]+" "+(r.scores[key]===1?"Punkt":"Punkte");
-  li.append(label,value);return li;
- }));
- $("rechoose").hidden=!r.needsChoice;
- $("tie-step").hidden=true;
- $("results").hidden=false;
- if(focus)focusSection("results");
-}
+    function showResults(focus){
+        const r=ranking();
+        const featured=r.ranked.filter(key=>selectedFields.includes(key));
+        const others=r.ranked.filter(key=>!selectedFields.includes(key));
+        $("featured").replaceChildren(...featured.map(key=>card(key,true)));
+        $("others").replaceChildren(...others.map(key=>card(key,false)));
+        $("other-results").open=false;
+        $("result-intro").textContent=r.needsChoice
+            ?"Diese Entdeckungswege ergeben sich aus deinen Antworten und deiner zusätzlichen Auswahl beim Gleichstand. Die anderen Bereiche bleiben genauso offen für dich."
+            :"Diese Bereiche haben bei dir die höchsten Punktzahlen. Lies sie als Einladung zum Ausprobieren – nicht als festgelegten Berufsweg.";
+        $("scores").replaceChildren(...r.ranked.map(key=>{
+            const li=document.createElement("li");
+            const label=document.createElement("span");label.textContent=key;
+            const value=document.createElement("strong");
+            value.textContent=r.scores[key]+" "+(r.scores[key]===1?"Punkt":"Punkte");
+            li.append(label,value);return li;
+        }));
+        $("rechoose").hidden=!r.needsChoice;
+        $("tie-step").hidden=true;
+        $("results").hidden=false;
+        if(focus)focusSection("results");
+    }
 
-$("quiz").addEventListener("submit",event=>{
- event.preventDefault();
- const missing=answers.findIndex(row=>row.length===0);
- if(missing!==-1){
-  $("error").textContent="Bei Frage "+(missing+1)+" fehlt noch eine Antwort. Wähle deine Lieblingsantwort – bei Gleichstand darfst du zwei ankreuzen.";
-  $("error").hidden=false;
-  document.querySelector("#question-"+missing+" input").focus();
-  return;
- }
- $("error").hidden=true;
- const r=ranking();
- if(r.needsChoice){
-  if(resultsShown&&validSelection(selectedFields))showResults(true);
-  else showTie(true);
- }else{
-  selectedFields=r.candidates;resultsShown=true;showResults(true);
- }
- save();
-});
+    $("quiz").addEventListener("submit",event=>{
+        event.preventDefault();
+        const missing=answers.findIndex(row=>row.length===0);
+        if(missing!==-1){
+            $("error").textContent="Bei Frage "+(missing+1)+" fehlt noch eine Antwort. Wähle deine Lieblingsantwort – bei Gleichstand darfst du zwei ankreuzen.";
+            $("error").hidden=false;
+            document.querySelector("#question-"+missing+" input").focus();
+            return;
+        }
+        $("error").hidden=true;
+        const r=ranking();
+        if(r.needsChoice){
+            if(resultsShown&&validSelection(selectedFields))showResults(true);
+            else showTie(true);
+        }else{
+            selectedFields=r.candidates;resultsShown=true;showResults(true);
+        }
+        save();
+    });
 
-$("tie-form").addEventListener("submit",event=>{
- event.preventDefault();
- const r=ranking();
- const fields=[...r.fixed,...tieChoices];
- if(!validSelection(fields)){
-  $("tie-error").textContent=r.fixed.length
-   ?"Wähle noch einen oder zwei Bereiche aus."
-   :"Wähle zwei oder drei Bereiche aus.";
-  $("tie-error").hidden=false;
-  return;
- }
- selectedFields=fields;resultsShown=true;showResults(true);save();
-});
+    $("tie-form").addEventListener("submit",event=>{
+        event.preventDefault();
+        const r=ranking();
+        const fields=[...r.fixed,...tieChoices];
+        if(!validSelection(fields)){
+            $("tie-error").textContent=r.fixed.length
+                ?"Wähle noch einen oder zwei Bereiche aus."
+                :"Wähle zwei oder drei Bereiche aus.";
+            $("tie-error").hidden=false;
+            return;
+        }
+        selectedFields=fields;resultsShown=true;showResults(true);save();
+    });
 
-$("rechoose").addEventListener("click",()=>{
- tieChoices=selectedFields.filter(key=>ranking().tied.includes(key));
- selectedFields=[];showTie(true);save();
-});
+    $("rechoose").addEventListener("click",()=>{
+        tieChoices=selectedFields.filter(key=>ranking().tied.includes(key));
+        selectedFields=[];showTie(true);save();
+    });
 
-$("reset").addEventListener("click",()=>{
- if(!confirm("Alle Antworten und Ergebnisse dieses Quiz in diesem Browser löschen und neu anfangen?"))return;
- let deleted=true;
- try{
-  localStorage.removeItem(STORAGE_KEY);
-  localStorage.removeItem(OLD_STORAGE_KEY);
- }catch(e){deleted=false;}
- answers=QUESTIONS.map(()=>[]);
- selectedFields=[];tieChoices=[];resultsShown=false;
- document.querySelectorAll("#questions input").forEach(input=>{
-  input.checked=false;input.disabled=false;
- });
- $("results").hidden=true;$("tie-step").hidden=true;$("error").hidden=true;
- update();
- $("save-status").textContent=deleted
-  ?"Die gespeicherten Antworten und Ergebnisse dieses Quiz wurden gelöscht. Bereit für einen Neustart?"
-  :"Die aktuelle Sitzung wurde zurückgesetzt. Gespeicherte Daten konnten nicht sicher gelöscht werden; lösche bei Bedarf die Website-Daten in den Browser-Einstellungen.";
- document.querySelector("#question-0 input").focus();
-});
+    $("reset").addEventListener("click",()=>{
+        if(!confirm("Alle Antworten und Ergebnisse dieses Quiz in diesem Browser löschen und neu anfangen?"))return;
+        let deleted=true;
+        try{
+            localStorage.removeItem(STORAGE_KEY);
+            localStorage.removeItem(OLD_STORAGE_KEY);
+        }catch(e){deleted=false;}
+        answers=QUESTIONS.map(()=>[]);
+        selectedFields=[];tieChoices=[];resultsShown=false;
+        document.querySelectorAll("#questions input").forEach(input=>{
+            input.checked=false;input.disabled=false;
+        });
+        $("results").hidden=true;$("tie-step").hidden=true;$("error").hidden=true;
+        update();
+        $("save-status").textContent=deleted
+            ?"Die gespeicherten Antworten und Ergebnisse dieses Quiz wurden gelöscht. Bereit für einen Neustart?"
+            :"Die aktuelle Sitzung wurde zurückgesetzt. Gespeicherte Daten konnten nicht sicher gelöscht werden; lösche bei Bedarf die Website-Daten in den Browser-Einstellungen.";
+        document.querySelector("#question-0 input").focus();
+    });
 
-load();
-makeQuestions();
-update();
-if(resultsShown)showResults(false);
-else if(answers.every(row=>row.length>0)&&ranking().needsChoice)showTie(false);
+    load();
+    makeQuestions();
+    update();
+    if(resultsShown)showResults(false);
+    else if(answers.every(row=>row.length>0)&&ranking().needsChoice)showTie(false);
 </script>
 </body>
 </html>
